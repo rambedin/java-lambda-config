@@ -21,7 +21,13 @@ public class ChaveRespositoryJpa implements ObterChavePort, PersistirChavePort {
 
     @Override
     public Optional<Chave> obterPorCodigo(String codigo) {
-        return Optional.empty();
+
+        Optional<ChaveEntity> optionalChave = this.repository.findById(codigo);
+
+        if(optionalChave.isPresent())
+            return Optional.of(this.mapper.toModel(optionalChave.get()));
+        else
+            return Optional.empty();
     }
 
     @Override

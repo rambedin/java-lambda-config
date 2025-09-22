@@ -30,6 +30,7 @@ public class ValorRespositoryJpa implements ObterValorPort, PersistirValorPort {
 
     @Override
     public Valor salvar(Valor model) throws ObjetoNaoLocalizadoException {
-        return null;
+        ValorEntity valorEntity = this.repository.save(this.mapper.toEntity(model));
+        return this.mapper.toModel(valorEntity);
     }
 }

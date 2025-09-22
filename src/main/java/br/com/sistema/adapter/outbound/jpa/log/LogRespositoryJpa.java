@@ -12,8 +12,11 @@ public class LogRespositoryJpa implements PersistirLogPort {
     @Autowired
     private LogRepository repository;
 
+    @Autowired
+    private LogMapper mapper;
+
     @Override
-    public Valor salvar(Log model) {
-        return null;
+    public void salvar(Log model) {
+        this.repository.save(this.mapper.toEntity(model));
     }
 }

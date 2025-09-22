@@ -135,13 +135,15 @@ public class ValorService implements ObterValorUseCase, PersistirValorUseCase {
 
         if(model.getLogs() != null && !model.getLogs().isEmpty()){
 
-            model.getLogs().forEach(log -> {
+            model.getLogs().forEach(m -> {
 
-                log.setDataHoraConfiguracao(LocalDateTime.now());
-                log.setFuncional(usuario.getFuncional());
-                log.setValor(valor);
+                m.setDataHoraConfiguracao(LocalDateTime.now());
+                m.setFuncional(usuario.getFuncional());
+                m.setValor(valor);
 
-                this.persistirLogPort.salvar(log);
+                log.info(m);
+
+                this.persistirLogPort.salvar(m);
             });
 
         }
